@@ -168,7 +168,7 @@ export default function FloorPlan() {
                   fontSize="11"
                 >
                   {s.onCount}/{s.totalLights} lights ·{" "}
-                  {s.climateEntity ? `${s.climateEntity.currentTemp.toFixed(1)}°C` : "—"}
+                  {s.climateEntity ? `${s.climateEntity.currentTemp.toFixed(1)}°C` : "-"}
                 </text>
 
                 {/* Light bulb glyph in center */}

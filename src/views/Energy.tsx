@@ -6,7 +6,7 @@ export default function Energy() {
   const energy = useHA((s) => s.energy);
   const total = (energy.reduce((a, e) => a + e.watts, 0) / 1000).toFixed(1);
   const peak = Math.max(...energy.map((e) => e.watts));
-  const peakHour = energy.find((e) => e.watts === peak)?.hour ?? "—";
+  const peakHour = energy.find((e) => e.watts === peak)?.hour ?? "-";
 
   return (
     <div className="space-y-5">

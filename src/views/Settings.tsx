@@ -1,4 +1,4 @@
-import { Code, Info, Palette, Server, ShieldCheck } from "lucide-react";
+import { Bell, Info, Palette, SlidersHorizontal, ShieldCheck } from "lucide-react";
 
 export default function Settings() {
   return (
@@ -9,7 +9,7 @@ export default function Settings() {
             <Info size={18} />
           </div>
           <div>
-            <div className="heading text-lg">Aurora Home — Demo Build</div>
+            <div className="heading text-lg">Aurora Home - Demo Build</div>
             <div className="text-[12.5px] text-ink-300">
               A polished web demo of a Home Assistant dashboard with mocked data.
               All controls are interactive and update in real time.
@@ -20,13 +20,13 @@ export default function Settings() {
 
       <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
         <SettingGroup
-          icon={<Server size={16} />}
-          title="Integrations (mocked)"
+          icon={<SlidersHorizontal size={16} />}
+          title="App Preferences"
           rows={[
-            ["Hue / Zigbee2MQTT", "7 lights connected"],
-            ["Generic Thermostat", "3 climate zones"],
-            ["Generic Camera", "3 RTSP streams"],
-            ["Weather (Open-Meteo)", "Bengaluru"],
+            ["Default landing view", "Dashboard"],
+            ["Temperature unit", "Celsius (°C)"],
+            ["Time format", "24-hour"],
+            ["Auto refresh", "Every 5 seconds"],
           ]}
         />
         <SettingGroup
@@ -50,31 +50,26 @@ export default function Settings() {
           ]}
         />
         <SettingGroup
-          icon={<Code size={16} />}
-          title="Project"
+          icon={<Bell size={16} />}
+          title="Notifications"
           rows={[
-            ["Stack", "React · TS · Vite · Tailwind"],
-            ["Routing", "React Router"],
-            ["State", "Zustand"],
-            ["Animations", "Framer Motion"],
+            ["Motion alerts", "Kitchen + Living Room"],
+            ["Security status", "Push + In-app"],
+            ["Climate threshold alerts", "Enabled"],
+            ["Quiet hours", "11:00 PM - 6:00 AM"],
           ]}
         />
       </div>
 
       <div className="card p-5 text-[12.5px] text-ink-300">
         <div className="heading mb-2 text-base text-white">
-          Hand-off note
+          App note
         </div>
         <p>
-          Mock data lives in <code className="rounded bg-white/5 px-1 py-0.5">src/store.ts</code>.
-          Each device class (lights, climate, cameras) has its own typed entity,
-          and the same actions you'd call against a real Home Assistant
-          instance — <code className="rounded bg-white/5 px-1 py-0.5">toggleLight</code>,{" "}
-          <code className="rounded bg-white/5 px-1 py-0.5">setTargetTemp</code>,{" "}
-          <code className="rounded bg-white/5 px-1 py-0.5">toggleCameraRecording</code> — are
-          wired into the UI. Replace the store with calls to{" "}
-          <code className="rounded bg-white/5 px-1 py-0.5">home-assistant-js-websocket</code>{" "}
-          to point this UI at a live HA instance.
+          These settings represent what the homeowner can control in the app:
+          look and feel, notifications, and security preferences. You can
+          extend this page with user profile, room-level defaults, and per-device
+          notification rules.
         </p>
       </div>
     </div>
