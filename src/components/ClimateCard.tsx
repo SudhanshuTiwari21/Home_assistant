@@ -67,7 +67,7 @@ export default function ClimateCard({ climate }: { climate: ClimateEntity }) {
         </button>
       </div>
 
-      <div className="mt-4 grid grid-cols-[auto,1fr] items-center gap-4">
+      <div className="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-[auto,1fr] lg:items-center">
         <div className="relative h-[180px] w-[180px]">
           <svg viewBox="0 0 200 200" className="h-full w-full -rotate-[140deg]">
             <defs>
@@ -167,13 +167,13 @@ export default function ClimateCard({ climate }: { climate: ClimateEntity }) {
             <div className="mb-1 flex items-center gap-1.5 text-[11px] text-ink-400">
               <Fan size={12} /> Fan Speed
             </div>
-            <div className="grid grid-cols-4 gap-1.5">
+            <div className="grid grid-cols-2 gap-2">
               {FANS.map((f) => (
                 <button
                   key={f}
                   onClick={() => setFanSpeed(climate.id, f)}
                   className={clsx(
-                    "rounded-lg border px-2 py-1.5 text-[11px] uppercase tracking-wider transition",
+                    "rounded-lg border px-3 py-2 text-[12px] font-semibold uppercase tracking-[0.04em] transition",
                     climate.fanSpeed === f
                       ? "border-cool-500/40 bg-cool-500/10 text-white"
                       : "border-white/[0.06] bg-white/[0.02] text-ink-300 hover:text-white hover:bg-white/[0.05]"
